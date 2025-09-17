@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Patients</h1>
+
+<div class="card">
+  <h3>Add Patient</h3>
+  <form action="{{ url_for('add_patient') }}" method="post">
+    <label>First name</label><input name="first_name" required>
+    <label>Last name</label><input name="last_name" required>
+    <label>Gender</label><input name="gender">
+    <label>Birthdate</label><input name="birthdate" type="date">
+    <label>Phone</label><input name="phone">
+    <label>Email</label><input name="email">
+    <label>Address</label><input name="address">
+    <button type="submit">Add Patient</button>
+  </form>
+</div>
+
+<h2>All Patients</h2>
+<ul>
+  {% for p in patients %}
+    <li>
+      <a href="{{ url_for('view_patient', patient_id=p.patient_id) }}">
+        {{ p.first_name }} {{ p.last_name }}
+      </a>
+      — <small>{{ p.phone_number or '' }} {{ p.email_address or '' }}</small>
+    </li>
+  {% else %}
+    <li>No patients yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
